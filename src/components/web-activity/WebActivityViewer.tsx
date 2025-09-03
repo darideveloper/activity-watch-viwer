@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { WebActivityBucket } from '../../types/activityWatch';
+import type { WebActivityBucket } from '../../types/activityWatch';
 import { useFilters } from '../../hooks/useFilters';
 import WebActivityFilters from './WebActivityFilters';
 import WebActivityList from './WebActivityList';

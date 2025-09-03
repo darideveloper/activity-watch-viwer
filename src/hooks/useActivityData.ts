@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ActivityWatchService } from '../services/activityWatchService';
-import { ActivityWatchData, WebActivityBucket, AFKActivityBucket } from '../types/activityWatch';
+import type { ActivityWatchData, WebActivityBucket, AFKActivityBucket } from '../types/activityWatch';
 
 interface UseActivityDataReturn {
   data: ActivityWatchData | null;

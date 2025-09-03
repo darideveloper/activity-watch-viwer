@@ -1,4 +1,4 @@
-import { WebActivityEvent } from '../../types/activityWatch';
+import type { WebActivityEvent } from '../../types/activityWatch';
 import { formatDuration } from '../../utils/dateUtils';
 import { extractDomain, categorizeUrl } from '../../utils/urlUtils';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -112,12 +112,12 @@ export default function WebActivityStats({ events }: WebActivityStatsProps) {
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={({ category, percent }) => `${category} ${(percent * 100).toFixed(0)}%`}
+                label={({ category, percent }) => `${category} ${((percent || 0) * 100).toFixed(0)}%`}
                 outerRadius={80}
                 fill="#8884d8"
                 dataKey="totalTime"
               >
-                {topCategories.map((entry, index) => (
+                {topCategories.map((_, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
@@ -174,7 +174,7 @@ export default function WebActivityStats({ events }: WebActivityStatsProps) {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {topDomains.map((domain, index) => (
+              {topDomains.map((domain) => (
                 <tr key={domain.domain}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                     {domain.domain}

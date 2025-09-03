@@ -1,4 +1,4 @@
-import { format, parseISO, differenceInSeconds, startOfDay, endOfDay } from 'date-fns';
+import { format, parseISO, startOfDay, endOfDay } from 'date-fns';
 
 export const formatDuration = (seconds: number): string => {
   if (seconds < 60) {

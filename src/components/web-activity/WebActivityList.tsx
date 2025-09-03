@@ -1,4 +1,4 @@
-import { WebActivityEvent } from '../../types/activityWatch';
+import type { WebActivityEvent } from '../../types/activityWatch';
 import { formatDuration, formatTimestamp } from '../../utils/dateUtils';
 import { extractDomain, getFaviconUrl, categorizeUrl, isSecureUrl } from '../../utils/urlUtils';
 import { ExternalLink, Clock, Eye, EyeOff, Volume2, VolumeX, Lock, Unlock } from 'lucide-react';
@@ -86,25 +86,31 @@ export default function WebActivityList({ events }: WebActivityListProps) {
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center space-x-2">
                       {/* Security indicator */}
-                      {isSecureUrl(event.data.url) ? (
-                        <Lock className="h-4 w-4 text-green-500" title="Secure (HTTPS)" />
-                      ) : (
-                        <Unlock className="h-4 w-4 text-red-500" title="Not secure (HTTP)" />
-                      )}
+                      <div title="Security status">
+                        {isSecureUrl(event.data.url) ? (
+                          <Lock className="h-4 w-4 text-green-500" />
+                        ) : (
+                          <Unlock className="h-4 w-4 text-red-500" />
+                        )}
+                      </div>
                       
                       {/* Incognito indicator */}
-                      {event.data.incognito ? (
-                        <EyeOff className="h-4 w-4 text-purple-500" title="Incognito mode" />
-                      ) : (
-                        <Eye className="h-4 w-4 text-gray-400" title="Normal browsing" />
-                      )}
+                      <div title="Browsing mode">
+                        {event.data.incognito ? (
+                          <EyeOff className="h-4 w-4 text-purple-500" />
+                        ) : (
+                          <Eye className="h-4 w-4 text-gray-400" />
+                        )}
+                      </div>
                       
                       {/* Audio indicator */}
-                      {event.data.audible ? (
-                        <Volume2 className="h-4 w-4 text-blue-500" title="Audio playing" />
-                      ) : (
-                        <VolumeX className="h-4 w-4 text-gray-400" title="No audio" />
-                      )}
+                      <div title="Audio status">
+                        {event.data.audible ? (
+                          <Volume2 className="h-4 w-4 text-blue-500" />
+                        ) : (
+                          <VolumeX className="h-4 w-4 text-gray-400" />
+                        )}
+                      </div>
                       
                       {/* Tab count */}
                       <span className="text-xs text-gray-500" title="Tab count">

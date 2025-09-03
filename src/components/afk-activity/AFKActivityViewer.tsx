@@ -1,4 +1,4 @@
-import { AFKActivityBucket } from '../../types/activityWatch';
+import type { AFKActivityBucket } from '../../types/activityWatch';
 import { formatDuration, formatTimestamp } from '../../utils/dateUtils';
 import { Clock, User, UserX } from 'lucide-react';
 

@@ -1,5 +1,5 @@
 import { apiClient } from './api';
-import { ActivityWatchData, WebActivityBucket, AFKActivityBucket } from '../types/activityWatch';
+import type { ActivityWatchData, WebActivityBucket, AFKActivityBucket } from '../types/activityWatch';
 
 export class ActivityWatchService {
   /**

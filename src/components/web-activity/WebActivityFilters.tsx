@@ -1,5 +1,5 @@
-import { WebActivityFilters as FiltersType } from '../../types/activityWatch';
-import { Search, Calendar, Clock, Eye, EyeOff, Volume2, VolumeX } from 'lucide-react';
+import type { WebActivityFilters as FiltersType } from '../../types/activityWatch';
+import { Search, Calendar, Clock, Eye, Volume2 } from 'lucide-react';
 
 interface WebActivityFiltersProps {
   filters: FiltersType;

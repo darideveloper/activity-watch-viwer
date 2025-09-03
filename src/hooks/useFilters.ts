@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
-import { WebActivityFilters, WebActivityEvent } from '../types/activityWatch';
-import { extractDomain, categorizeUrl } from '../utils/urlUtils';
+import type { WebActivityFilters, WebActivityEvent } from '../types/activityWatch';
+import { extractDomain } from '../utils/urlUtils';
 import { isWithinTimeRange } from '../utils/dateUtils';
 
 const initialFilters: WebActivityFilters = {
@@ -42,7 +42,7 @@ export const useFilters = (events: WebActivityEvent[]) => {
       
       // Time range filter
       if (filters.timeRange.start && filters.timeRange.end) {
-        if (!isWithinTimeRange(data.timestamp, filters.timeRange.start, filters.timeRange.end)) {
+        if (!isWithinTimeRange(event.timestamp, filters.timeRange.start, filters.timeRange.end)) {
           return false;
         }
       }
